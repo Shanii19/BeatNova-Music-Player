@@ -1,0 +1,354 @@
+/* ═══════════════════════════════════════════════════════════
+   BeatNova — Deep-Space Antigravity Music Player
+   Global Styles & Design Tokens
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts ────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens (Premium Minimalist V2) ───────────────── */
+:root {
+  /* Backgrounds */
+  --bg-deep: #09090b;
+  --bg-card: #121214;
+  --bg-card-hover: #1f1f22;
+
+  /* Solid Panels (No Glass) */
+  --glass-bg: #0e0e11;
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-blur: none;
+
+  /* Accent colours */
+  --cyan: #3b82f6; /* Slate Blue */
+  --cyan-dim: rgba(59, 130, 246, 0.2);
+  --violet: #1d4ed8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --energetic-gradient: #2563eb;
+
+  /* Typography colours */
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --danger: #ef4444;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.06);
+
+  /* Font stacks */
+  --font-display: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+
+  /* Shadows / Glows (Removed) */
+  --glow-sm: none;
+  --glow-md: none;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Global Reset ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body ────────────────────────────────────────────────── */
+body {
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--bg-deep); /* Pure charcoal background */
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 229, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.45);
+}
+
+/* ── Custom Range Input ──────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  box-shadow: var(--glow-md);
+  transform: scale(1.2);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range']::-moz-range-thumb:hover {
+  box-shadow: var(--glow-md);
+  transform: scale(1.2);
+}
+
+input[type='range']::-moz-range-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  border: none;
+}
+
+/* ── Keyframe Animations ─────────────────────────────────── */
+
+/* Gentle vertical bob */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Box-shadow glow pulse */
+@keyframes ripple-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 229, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0); }
+}
+
+/* Box-shadow glow pulse */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(0, 229, 255, 0.35); }
+  50%      { box-shadow: 0 0 28px rgba(0, 229, 255, 0.65),
+                         0 0 56px rgba(0, 229, 255, 0.25); }
+}
+
+/* Ripple scale + fade out */
+@keyframes ripple {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Fade-in from below */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Continuous spin */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── EQ bar keyframes (one per bar) ──────────────────────── */
+@keyframes eq1 { 0%,100%{height:11px} 50%{height:4px} }
+@keyframes eq2 { 0%,100%{height:18px} 50%{height:7px} }
+@keyframes eq3 { 0%,100%{height:14px} 50%{height:5px} }
+@keyframes eq4 { 0%,100%{height:16px} 50%{height:9px} }
+@keyframes eq5 { 0%,100%{height:9px}  50%{height:3px} }
+
+/* ── Utility Classes ─────────────────────────────────────── */
+.glow-text {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Responsive Layout
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Mobile (< 480px) ────────────────────────────────────── */
+@media (max-width: 479px) {
+  .ag-card {
+    border-radius: 16px !important;
+    padding: 14px 12px !important;
+    max-width: 100% !important;
+  }
+
+  .ag-header-title {
+    font-size: 18px !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .ag-header-sub {
+    font-size: 9px !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  .pl__list {
+    max-height: 240px;
+  }
+
+  .pc__btn {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .pc__play {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 20px !important;
+  }
+
+  .ag-footer {
+    gap: 6px !important;
+    font-size: 8px !important;
+  }
+}
+
+/* ── Tablet (480–768px) ──────────────────────────────────── */
+@media (min-width: 480px) and (max-width: 768px) {
+  .ag-card {
+    max-width: 480px !important;
+    margin: 0 auto;
+  }
+}
+
+/* ── Desktop (> 768px) ───────────────────────────────────── */
+@media (min-width: 769px) {
+  .ag-card {
+    max-width: 480px !important;
+  }
+}
+
+/* ── App Grid Layout ─────────────────────────────────────── */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 340px;
+  grid-template-rows: 1fr 100px;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.app-sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  background: var(--bg-card);
+  border-right: 1px solid var(--glass-border);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.app-main {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.app-playlist {
+  grid-column: 3;
+  grid-row: 1;
+  background: var(--bg-card);
+  border-left: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.app-footer {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  background: var(--glass-bg);
+  border-top: 1px solid var(--glass-border);
+  padding: 0 32px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Responsive Mobile ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+  .app-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+    padding: 16px 24px;
+  }
+  .app-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .app-playlist {
+    grid-column: 1;
+    grid-row: 3;
+    border-left: none;
+    border-top: 1px solid var(--glass-border);
+  }
+  .app-footer {
+    grid-column: 1;
+    grid-row: 4;
+    position: sticky;
+    bottom: 0;
+  }
+}
+
+/* ── Accessibility ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}

@@ -1,0 +1,512 @@
+/* ═══════════════════════════════════════════════════════════
+   Playlist — BeatNova tabbed panel styles
+   ═══════════════════════════════════════════════════════════ */
+
+.pl {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ── Main tabs ────────────────────────────────────────────── */
+.pl__tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.pl__tab {
+  flex: 1;
+  padding: 14px 0;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pl__tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pl__tab--active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Content area ─────────────────────────────────────────── */
+.pl__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: slideUpFade 0.4s ease-out;
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Search ───────────────────────────────────────────────── */
+.pl__search-wrap {
+  position: relative;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.pl__search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pl__search {
+  width: 100%;
+  padding: 12px 36px 12px 40px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.pl__search:focus {
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.pl__search::placeholder {
+  color: var(--muted);
+}
+
+.pl__search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.pl__search-clear:hover {
+  color: var(--secondary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Results count ────────────────────────────────────────── */
+.pl__results-count {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+/* ── Song list ────────────────────────────────────────────── */
+.pl__list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+/* ── Empty states ─────────────────────────────────────────── */
+.pl__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  flex: 1;
+  position: relative;
+  animation: slideUpFade 0.5s ease-out;
+}
+
+.pl__empty-state--compact {
+  padding: 32px 24px;
+}
+
+/* Floating icon */
+.pl__empty-icon {
+  font-size: 44px;
+  margin-bottom: 16px;
+  animation: emptyFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes emptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Heading */
+.pl__empty-heading {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+/* Subtext */
+.pl__empty-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  max-width: 220px;
+}
+
+/* CTA buttons row */
+.pl__empty-ctas {
+  display: flex;
+  gap: 10px;
+}
+
+.pl__empty-btn {
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pl__empty-btn--cyan {
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.pl__empty-btn--cyan:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.pl__empty-btn--violet {
+  color: var(--text);
+  border: 1px solid var(--glass-border);
+}
+
+.pl__empty-btn--violet:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Floating stars */
+.pl__empty-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pl__star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--text);
+  border-radius: 50%;
+  opacity: 0;
+  animation: starTwinkle 2.4s ease-in-out infinite;
+}
+
+.pl__star:nth-child(1) { top: 18%; left: 12%; }
+.pl__star:nth-child(2) { top: 35%; right: 15%; }
+.pl__star:nth-child(3) { bottom: 22%; left: 55%; }
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50%      { opacity: 0.8; transform: scale(1.2); }
+}
+
+
+/* Custom Scrollbar */
+.pl__list::-webkit-scrollbar {
+  width: 5px;
+}
+.pl__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pl__list::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 10px;
+}
+.pl__list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.pl__empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.pl__empty-link {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--primary);
+  transition: all 0.2s ease;
+}
+
+.pl__empty-link:hover {
+  filter: brightness(1.2);
+  border-bottom-style: solid;
+}
+
+/* ── Sub-tabs (File / URL) ────────────────────────────────── */
+.pl__subtabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.pl__subtab {
+  flex: 1;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pl__subtab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pl__subtab--active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+}
+
+/* ── Drop zone ────────────────────────────────────────────── */
+.pl__drop {
+  border: 2px dashed var(--glass-border);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.pl__drop:hover {
+  border-color: var(--primary);
+  background: rgba(0, 229, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.pl__drop--over {
+  border-color: var(--primary);
+  background: rgba(0, 229, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.pl__drop-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.pl__drop-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.pl__drop-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── URL form ─────────────────────────────────────────────── */
+.pl__url-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pl__input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.pl__input:focus {
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.pl__input::placeholder {
+  color: var(--muted);
+}
+
+/* ── Add button ───────────────────────────────────────────── */
+.pl__add-btn {
+  width: 100%;
+  padding: 14px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--energetic-gradient);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pl__add-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.pl__add-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Input wrapper (for clear button) ─────────────────────── */
+.pl__input-wrap {
+  position: relative;
+}
+
+.pl__input-wrap .pl__input {
+  padding-right: 36px;
+}
+
+.pl__input--error {
+  border-color: #ff4d6d !important;
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.12);
+}
+
+.pl__input-clear {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.pl__input-clear:hover {
+  color: var(--text);
+}
+
+/* ── URL error / warning messages ─────────────────────────── */
+.pl__url-error {
+  font-size: 11px;
+  color: #ff4d6d;
+  font-family: var(--font-mono);
+  padding: 0 4px;
+  animation: urlMsgIn 0.3s ease;
+}
+
+.pl__url-warning {
+  font-size: 11px;
+  color: #f59e0b;
+  font-family: var(--font-mono);
+  padding: 0 4px;
+  animation: urlMsgIn 0.3s ease;
+}
+
+@keyframes urlMsgIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Add button checking state ────────────────────────────── */
+.pl__add-btn--checking {
+  opacity: 0.7;
+  cursor: wait;
+  pointer-events: none;
+}
+
+.pl__add-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: addSpin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes addSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive adjustments ───────────────────────────────── */
+@media (max-width: 1024px) {
+  .pl__list {
+    max-height: 50vh;
+  }
+}
